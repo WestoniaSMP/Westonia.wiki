@@ -1,5 +1,3 @@
-# 🌍 Westonia Concept Overview
-
 ## 👥 Who Can Join the Server?
 
 - **Friends of Friends**  
