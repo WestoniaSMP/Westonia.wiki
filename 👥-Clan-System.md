@@ -1,3 +1,5 @@
+Clans are an important organizational structure in Westonia, enabling players to join forces and jointly control, expand and defend territories. Each clan member has different roles and rights that enrich the gameplay.
+
 ## 🎯 Clan Creation
 
 Players can create a Clan by using the following command:
