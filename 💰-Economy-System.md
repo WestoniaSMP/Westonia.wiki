@@ -51,7 +51,7 @@ Players can exchange Westons by:
 
 - **Dropping Westons on the ground** for others to pick up.
 - **Trade via Player Menu:** Use the **Player Menu** to initiate safe trades with other players.
-- **/eco give <Player> <amount>** – Directly give a specific amount of Westons to another player.
+- **/economy give <Player> <amount>** – Directly give a specific amount of Westons to another player.
 
 ---
 
