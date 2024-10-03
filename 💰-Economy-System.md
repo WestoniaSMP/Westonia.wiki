@@ -15,11 +15,11 @@ Players earn Westons through quests, mob kills, item sales, or services and can 
 
 Players can manage their Westons with the following commands:
 
-- **/Westons balance** – View the current balance of Westons.
-- **/Westons deposit <amount>** – Deposit Westons into a player's account (bank, wallet, or chest).
-- **/Westons withdraw <amount>** – Withdraw Westons from a player's account.
-- **/Westons give <Player> <amount>** – Give another player a specific amount of Westons.
-- **/Westons pay <Player> <amount>** – Pay another player in Westons.
+- **/economy balance** – View the current balance of Westons.
+- **/economy deposit <amount>** – Deposit Westons into a player's account (bank, wallet).
+- **/economy withdraw <amount>** – Withdraw Westons from a player's account.
+- **/economy give <Player> <amount>** – Give another player a specific amount of Westons.
+- **/economy pay <Player> <amount>** – Pay another player in Westons.
 
 ---
 
@@ -51,7 +51,7 @@ Players can exchange Westons by:
 
 - **Dropping Westons on the ground** for others to pick up.
 - **Trade via Player Menu:** Use the **Player Menu** to initiate safe trades with other players.
-- **/Westons give <Player> <amount>** – Directly give a specific amount of Westons to another player.
+- **/eco give <Player> <amount>** – Directly give a specific amount of Westons to another player.
 
 ---
 
