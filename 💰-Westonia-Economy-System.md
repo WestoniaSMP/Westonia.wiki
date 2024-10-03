@@ -1,5 +1,3 @@
-# 💰 Westonia Economy System
-
 The **Economy System** in Westonia introduces a physical currency called **Westons**, allowing players to earn, trade, and store wealth in physical form. Players can engage in economic activities such as selling items, completing quests, killing mobs, and renting marketplace stalls to sell items or services.
 
 ## 🎯 Currency (Westons)
@@ -200,6 +198,7 @@ The taxes and fees are configurable and stored in the **EconomyVariables** table
 These taxes and fees help maintain balance within the server’s economy by regulating the amount of Westons players receive from jobs, quests, and market transactions.
 
 ## 🌐 Database Diagram (Preview)
+![WestoniaSMP](https://github.com/user-attachments/assets/79bf76a0-3e5f-42d1-b44f-42f094d14e51)
 
 ---
 
