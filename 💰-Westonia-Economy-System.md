@@ -173,7 +173,10 @@ The **Economy System** in Westonia includes server-wide taxes and transaction fe
 2. **Value-Added Tax (VAT) (Market Transactions):**
    - A **VAT** is applied to all player transactions on the marketplace, including item sales, services, and auctions.
    - The **VAT rate** is configurable via the **EconomyVariables** table.
-   - Example: When a player sells an item for 500 Westons, they will receive **500 - (VAT * 500)** Westons after VAT is deducted.
+   - **Buyer**: The buyer pays the **total price** (item price + VAT).
+     - Example: If an item costs **500 Westons ** and the VAT rate is **10%**, the buyer pays **550 Westons ** (500 Westons + 50 Westons VAT).
+   - **Seller**: The seller receives the **net amount** (item price) and must pay the collected **VAT** to the server.
+     - Example: The seller receives **500 Westons ** and must pay **50 Westons VAT** to the server (which is automatically deducted).
 
 ### Configurable Economy Variables
 
