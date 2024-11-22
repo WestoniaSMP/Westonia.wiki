@@ -57,9 +57,12 @@ Roleplay-specific functionalities:
   - **Currency**: Item based money system.
   - **Banking**: Store and manage currency in bank safe deposit boxes.
   - **Shops**: Player and NPC-managed shops for in-game trade.
-- **Jobs**: In-game occupations that players can join for rewards.
+- **Jobs**: In-game occupations that players can join for usable items.
+- **Talents**: In-game occupations that players can learn for rewards. 
 - **Quests**: Task-based gameplay for storyline progression.
 - **NPC Dialogues**: Interactable NPCs with conversation trees and responses.
+- **Combat System**: customized knock-out and death system. 
+- **Characters**: support for (multiple) characters, including a personal profile per Player.
 
 ### 🌐 Website
 
