@@ -1,11 +1,11 @@
-## 👥 Who Can Join the Server?
+## 👥〢Who Can Join the Server?
 
 - **Friends of Friends**  
 - **Communities of Streamers**  
 - **Strangers from Around the World**  
   - Found through public posts (Instagram, Server Lists, Facebook, Discord, Reddit, etc.)
 
-## 🔄 Player Entry Process
+## 🔄〢Player Entry Process
 
 To join the server, the following steps must be completed:
 
@@ -18,7 +18,7 @@ To join the server, the following steps must be completed:
 4. **Whitelist Entry**  
    Once the form is submitted, the player will be added to the Minecraft server's whitelist.
 
-## 🏰 Theme, Setting, and Gameplay
+## 🏰〢Theme, Setting, and Gameplay
 
 - **Custom Map**: 7500x15000 blocks  
 - **Spawn Region**  
@@ -28,7 +28,7 @@ To join the server, the following steps must be completed:
 - **Brief Backstory**  
 - **Voice Chat Integration**
 
-### 📜 Regions
+### 📜〢Regions
 
 - **Claiming a Region**  
   Players can claim regions using a **Claim Stone** (or **Claim Obelisk**).
@@ -44,7 +44,7 @@ To join the server, the following steps must be completed:
   - If no resources are available, the last claimed chunk will be released after a 2-day grace period.
   - Team members authorized to manage the region will receive a direct message on Discord notifying them of the chunk's expiration.
 
-### 🏗️ Region Development Stages
+### 🏗️〢Region Development Stages
 
 Regions go through different development stages, growing in size based on the number of players and the overall wealth of the team. Below is an example of these stages:
 
