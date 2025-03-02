@@ -16,7 +16,7 @@ graph TB
 
         Website-prod --> WestoniaAPI-prod
         Database-prod --> DatabaseConfigurator-prod
-        Database-prod --> WestoniaAPI-prod
+        WestoniaAPI-prod --> Database-prod
         redis-prod --> WestoniaAPI-prod
         Proxy-prod --> Lobby-prod
         Proxy-prod --> Roleplay-prod
@@ -29,6 +29,7 @@ graph TB
         Building-prod -->|Session/Auth data| redis-prod
     end
 ```
+
 ## Westonia Network Environment Overview
 
 ```mermaid
@@ -50,7 +51,7 @@ graph TB
 
         Website-prod --> WestoniaAPI-prod
         Database-prod --> DatabaseConfigurator-prod
-        Database-prod --> WestoniaAPI-prod
+        WestoniaAPI-prod --> Database-prod
         redis-prod --> WestoniaAPI-prod
         Proxy-prod --> Lobby-prod
         Proxy-prod --> Roleplay-prod
@@ -76,7 +77,7 @@ graph TB
 
         Website-test --> WestoniaAPI-test
         Database-test --> DatabaseConfigurator-test
-        Database-test --> WestoniaAPI-test
+        WestoniaAPI-test --> Database-test
         redis-test --> WestoniaAPI-test
         Proxy-test --> Lobby-test
         Proxy-test --> Roleplay-test
@@ -102,7 +103,7 @@ graph TB
 
         Website-dev -->|CRUD data| WestoniaAPI-dev
         Database-dev --> DatabaseConfigurator-dev
-        Database-dev --> WestoniaAPI-dev
+        WestoniaAPI-dev --> Database-dev
         redis-dev --> WestoniaAPI-dev
         Proxy-dev --> Lobby-dev
         Proxy-dev --> Roleplay-dev
@@ -143,7 +144,6 @@ sequenceDiagram
     API->>U: Redirect to Westonia Portal with JWT/Session Token
 
 ```
-
 ---
 
 ### Westonia Minecraft Services Authentication Flow
