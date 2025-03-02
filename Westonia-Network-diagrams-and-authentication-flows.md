@@ -1,3 +1,34 @@
+## Westonia Network services overview
+```mermaid
+graph TB
+    style Prod fill:#1a7f37,stroke:#333,stroke-width:2px
+
+    subgraph Prod ["<b>Service Overview</b>"]
+        Database-prod[Database]
+        DatabaseConfigurator-prod[Database Configurator]
+        WestoniaAPI-prod[WestoniaAPI]
+        redis-prod[redis]
+        Proxy-prod[Proxy]
+        Lobby-prod[Lobby]
+        Roleplay-prod[Roleplay]
+        Building-prod[Building]
+        Website-prod[Website]
+
+        Website-prod --> WestoniaAPI-prod
+        Database-prod --> DatabaseConfigurator-prod
+        Database-prod --> WestoniaAPI-prod
+        redis-prod --> WestoniaAPI-prod
+        Proxy-prod --> Lobby-prod
+        Proxy-prod --> Roleplay-prod
+        Proxy-prod --> Building-prod
+        Lobby-prod -->|CRUD data| WestoniaAPI-prod
+        Roleplay-prod -->|CRUD data| WestoniaAPI-prod
+        Building-prod -->|CRUD data| WestoniaAPI-prod
+        Lobby-prod -->|Session/Auth data| redis-prod
+        Roleplay-prod -->|Session/Auth data| redis-prod
+        Building-prod -->|Session/Auth data| redis-prod
+    end
+```
 ## Westonia Network Environment Overview
 
 ```mermaid
