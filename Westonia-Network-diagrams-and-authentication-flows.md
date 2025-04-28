@@ -168,3 +168,78 @@ sequenceDiagram
     M->>R: Retrieve JWT/Session Info from Redis
     M->>U: Notify user of successful authentication
 ```
+
+---
+## Westonia Detailed Authentication Flow
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Player
+    participant Plugin
+    participant Backend
+    participant Discord
+
+    %% Spieler betritt Server
+    Player->>Plugin: Minecraft Server Join
+    Plugin->>Backend: Check existing GameSession
+    alt Session valid
+        Backend-->>Plugin: Session exists, JWT valid
+        Plugin->>Plugin: Load BasePlayer & Session
+        Plugin->>Player: Welcome back!
+    else Session missing/expired
+        Backend-->>Plugin: No valid session
+        Plugin->>Player: Show Discord OAuth2 login link
+
+        %% Spieler authentifiziert sich neu
+        Player->>Discord: Authenticate via OAuth2
+        Discord->>Backend: Redirect to /api/auth/callback with code
+        Backend->>Discord: Exchange code for Access Token + Refresh Token
+        Discord-->>Backend: Return Access/Refresh Token
+        Backend->>Backend: Create OGSurvivalUser + GameUser
+        Backend->>Backend: Create GameSession
+        Backend->>Backend: Issue JWT (2h expiry)
+
+        %% JWT und Session an Plugin schicken
+        Backend->>Plugin: POST /auth/callback (uuid, name, jwt, profile)
+        Plugin->>Plugin: Create BasePlayer & Session
+        Plugin->>Player: Login Successful
+    end
+
+    %% Scheduled Token Refresh
+    Note over Plugin: Scheduled Task every 30-60 min
+    Plugin->>Plugin: Check Session expiry
+    alt JWT close to expiry (<30min)
+        Plugin->>Backend: POST /api/auth/refresh (current JWT)
+        alt Refresh successful
+            Backend-->>Plugin: Return new JWT (2h expiry)
+            Plugin->>Plugin: Update Session with new JWT
+        else Refresh failed (invalid, expired)
+            Backend-->>Plugin: Refresh failed
+            Plugin->>Player: Session expired. Please re-login.
+            Plugin->>Plugin: Invalidate Session
+        end
+    else JWT still valid
+        Plugin->>Plugin: No action needed
+    end
+
+    %% Normaler Spielbetrieb
+    loop During gameplay
+        Plugin->>Backend: Authenticated API Calls (with JWT)
+        Backend->>Backend: Validate JWT (signature, expiry, claims)
+        alt JWT valid
+            Backend-->>Plugin: Success response
+        else JWT expired/missing
+            Backend-->>Plugin: 401 Unauthorized
+            Plugin->>Plugin: Invalidate Session
+            Plugin->>Player: Session expired. Please re-login.
+        end
+    end
+
+    %% Discord Token Maintenance (unsichtbar)
+    Note over Backend: Internally, Discord Access Token refreshed if needed
+    Backend->>Discord: Refresh Access Token using Refresh Token (if expired)
+    Discord-->>Backend: New Access Token
+
+    %% Long inactivity (6 weeks)
+    Note over Backend,Discord: Refresh Token may also expire after ~30 days
+    Backend->>Backend: Cannot refresh, requires new login
